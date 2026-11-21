@@ -40,7 +40,7 @@ const env = (name) => process.env[`CIVIC_${name}`] ?? process.env[`REHEARSAL_${n
 export function civicReview({ host, canvas = host, repo = resolve(host, '../..'), connectors = {}, review = () => ({}), runtime = null, engineRoots, picker = {}, project: connection = {}, designRoot: designOverride, restart: restartHost, managed }) {
   // The canvas, the shell it imports, and the packages they resolve from its workspace.
   const canvasRoots = [canvas, resolve(dirname(fileURLToPath(import.meta.resolve('@civic/shell/server'))), '..'), join(searchForWorkspaceRoot(canvas), 'node_modules')]
-  const viteClientEnv = join(dirname(fileURLToPath(import.meta.resolve('vite/package.json'))), 'dist/client/env.mjs')
+  const viteClientEnv = resolve(dirname(fileURLToPath(import.meta.resolve('vite'))), '../client/env.mjs')
   let project = loadProject(repo, connection)
   const kind = project.manifest.adapter.kind
   const connector = kind === 'module' ? null : connectors[kind]
