@@ -1,4 +1,5 @@
 # One engine workspace and lockfile; demo apps keep separate installs.
+virtualStoreType: global
 packages:
   - '*'
   - '../graph'
