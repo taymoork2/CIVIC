@@ -43,6 +43,8 @@ README and architecture decisions before changing its boundaries.
   installed-app checks, and real-device/deployment acceptance. Report limits.
 - Keep access keys and credentials out of logs, screenshots, exports, and commits.
   Preserve authentication, origin checks, loopback defaults, and Electron sandboxing.
+- This repository is public: Entire session records stay on the machine that made them
+  (`push_sessions` is off in `.entire/settings.json`).
 - Keep connected-project adapters, designs, screenshots, and real-project validation
   reports in ignored local storage. Tracked examples and checks must be synthetic
   and must not require a named private project or a developer-specific checkout.
@@ -93,7 +95,7 @@ README and architecture decisions before changing its boundaries.
 - CIVIC merges its own branches: a CIVIC session makes a signed merge after
   `bin/signoff` on the result. A coordinator in another tool must not request
   integration into this repository (for example Orca's `orca_integrate`), and
-  must leave `.civic/` and the owner's untracked root `package.json` alone.
+  must leave `.civic/` alone.
 - Commit titles start with a type (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`,
   `build:`, `chore:`…); `bin/signoff` refuses untyped commits after main. Enable
   the hooks once per clone: run `packages/node_modules/.bin/vp hooks enable` (with
